@@ -12,7 +12,7 @@ This is version 8.3 from July 2017. This version will be sufficient for PDFtalk.
 4. **Select “Load latest version…”**  
 `System > Settings > Store > Prerequisites`
 
-5. #### Set up access to the public store
+5. **Set up access to the public store**  
 The source code is in Cincom's public store.
 To connect to the repository, enter the following in the store connection dialog:  
 ```
