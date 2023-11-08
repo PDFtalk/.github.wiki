@@ -3,7 +3,7 @@
 1. **Get the latest [VisualWorks NC version]( https://www.cincomsmalltalk.com/main/try/ ) from Cincom.**  
 This is version 8.3 from July 2017. This version will be sufficient for PDFtalk. Newer versions will work equally well.
 
-2. **Load parcels [StoreForPostgeSQL] and [SUnitToo(ls)]**  
+2. **Load parcels [StoreForPostgeSQL]** (and [SUnitToo(ls)] for testing)  
 `Parcel Manager > Popular`
 
 3. **Check “Show bundle contents in load order”**  
