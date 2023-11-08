@@ -7,15 +7,20 @@ This is version 8.3 from July 2017. This version will be sufficient for PDFtalk.
 `Parcel Manager > Popular`
 
 3. **Check “Show bundle contents in load order”**  
-`System > Settings > Tools > Browser`
+`System > Settings > Tools > Browser`  
+![2_browsersettings](https://github.com/PDFtalk/.github/assets/60919434/2735eaa2-59bf-453b-a115-df3db3dc6fe7)
+
 
 4. **Select “Load latest version…”**  
-`System > Settings > Store > Prerequisites`
+`System > Settings > Store > Prerequisites`  
+![1_storesettings](https://github.com/PDFtalk/.github/assets/60919434/6b1f2674-b6ef-4476-a8d3-d46bc73a8335)
 
 5. **Set up access to the public store**  
 The source code is in Cincom's public store.
 To connect to the repository, enter the following in the store connection dialog:  
 ```
+
+
 Interface:   PostgresSocketConnection
 
 Environment: store.cincomsmalltalk.com:5432_store_public
