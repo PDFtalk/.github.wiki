@@ -47,7 +47,8 @@ This project was hosted at _Origo_ until the end of May 2012. The wiki was recre
 ## August 2011
 Published the first version as open source.
 
-### Finally released (Sat, 2011-08-20)
+### Finally released  
+<sup>(Sat, 2011-08-20)</sup>  
 Now it really happened… Phhhh. After 2 years in production, I finally have it out in the open. Last year at ESUG, I showed a bit briefly and was hoping to publish it in a few weeks… 52 weeks is also few, right?
 
 It helped to have a talk about it scheduled at [ESUG](http://www.esug.org/wiki/) on Wednesday. :-)  
