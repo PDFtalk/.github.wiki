@@ -69,10 +69,5 @@ Happy hacking,
 
 ***
 
-## February 2011
-Started to write documentation at Origo.
-
-***
-
 ## February 2009
 Started to implement the PDF specification as replacement for the PostScript output module for [smallCharts](https://smallcharts.de/en/smallcharts).
