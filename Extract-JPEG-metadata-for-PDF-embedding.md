@@ -34,7 +34,7 @@ endstream
    - skip 2 bytes (size of the marker segment)
    - read next byte as **BitsPerComponent** - it must be 8 for PDF
    - next 2 bytes (big endian) is the **Height** in pixels
-   - next 2 bytes is th **Width**
+   - next 2 bytes is the **Width**
    - next byte is the number of components from which the color space is derived: 
      - 1 -> `/DeviceGray`, 
      - 3 -> `/DeviceRGB` and 
