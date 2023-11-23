@@ -1,5 +1,9 @@
 To embed a JPEG image in a PDF, some metadata need to be extracted from the image file, so that the following PDF object can be constructed.
 
+The [JPEG specification ITU-T81](https://www.w3.org/Graphics/JPEG/itu-t81.pdf) describes the file format in Appendix B (pages 31ff).
+
+> Marten Feldmann and I wrote the [first prototype in Gemstone Smalltalk](https://schrievkrom.wordpress.com/2023/04/29/gemstone-s-pdftalk-insert-an-image/).
+
 ## The PDF Image
 ```
 <<	/Type /XObject
