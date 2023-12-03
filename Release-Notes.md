@@ -87,12 +87,16 @@ In VisualWorks 9.1, icons were renamed and changed. In order to use the library'
 
 ***
 
+***
+
 ## Version 2.4.0 of March 2021
 Embedded OpenType(PS) fonts can now be used for the screen on windows without having them installed.
 
 `aPage pageNumber` finds the page number of `aPage`. This is interesting, because pages do not contain their number for a good reason: modifying the order of pages should not lead to modified pages all over the place. Therefore, there is no explicit place where the page number is stored. To find it, a page needs to ask its ancestors for its position.
 
 Added cache for tabular glyph variants to improve performance.
+
+***
 
 ***
 
@@ -109,6 +113,8 @@ Happy hacking
 
 [1] There is a strange problem when one or two tests fail in a fresh image. But only the first time. After the first run, they all pass.
 
+
+***
 
 ***
 
@@ -150,6 +156,7 @@ DecodeParms
 #### Generalized "Textstring" to "String"
 Textstring does not need to be differenciated. We can rely on VisualWorks handling of multi byte strings.
 
+***
 
 ***
 
@@ -160,8 +167,12 @@ PDFtalk now depends on the **[Values]** package with version 3.x and up and is i
 
 ***
 
+***
+
 ## Version 2.1 of July 2019
 Flate encoding is using zlib of VW 8.1 now. This solved problems allocating buffers under heavy load.
+
+***
 
 ***
 
@@ -248,7 +259,8 @@ Now I know that the differences are minor and that they could be properly implem
 This should lead to simpler code and more space and time efficient processing.
 
 On the other hand, there are now a lot more root PDF classes. Therefore, I moved some of the general PDF behavior to Object.
- 
+
+***
 
 ***
   
@@ -261,8 +273,12 @@ And for the UI: the [left arrow] in the PDFExplorer tree view now moves the sele
 
 ***
 
+***
+
 ## Version 1.4 of February 2016  
 A comprehensive implementation for using Smalltalk images with PDFs was added to the PDF4Smalltalk library (see [Images](https://wiki.pdftalk.de/doku.php?id=images). This overdue feature was realized thanks to the encouragement of [Bob Nemec](http://smalltalk-bob.blogspot.com/), author of Report4PDF, and the generous funding from his employer, the Canadian engineering company [HTS](https://www.hts.com/).  
+
+***
 
 ***
 
@@ -277,11 +293,15 @@ Since the project is on my own server now, I hope that I will program and write 
 
 ***
 
+***
+
 ## May 2012
 This project was hosted at _Origo_ until the end of May 2012. The wiki was recreated on _Gitorius_. Other contents were preserved as follows:  
 + The **Blog** was recreated on this wiki at [blog](https://wiki.pdftalk.de/doku.php?id=blog). Until another place is found to host the blog, the old contents are preserved here for reference.  
 + The static **Forum** contents have been reposted on the discussion list and can be viewed in the [archive](https://www.freelists.org/archive/pdf4st).  
 + The **issue tracker** was not used much... so I dropped it with the old contents.
+
+***
 
 ***
 
@@ -310,6 +330,7 @@ Happy hacking,
 
 ***
 
+***
 
 ## February 2009
 Started to implement the PDF specification as replacement for the PostScript output module for [smallCharts](https://smallcharts.de/en/smallcharts).
