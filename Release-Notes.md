@@ -1,4 +1,92 @@
 # History of the Project
+## Version 2.5.0 of July 2021
+This release was triggered by Bob Nemec from HTS to improve error handling when appending PDFs. Two errors were seen:
++ objects referenced but missing and 
++ streams with one extra byte.
+
+The use case of appending PDFs is the topic of this release. Some internal structures were redesigned and the bugs are handled. Also, the performance for appending large files was improved.
+
+Since the HTS systems run on Gemstone, the Gemstone version of the library was updated.
+
+### Error handling
+Two structural errors were discovered which need to be handled. For describing these errors in more detail, a new page [Monsters](https://wiki.pdftalk.de/doku.php?id=monsters) was created to collect some observations from the wild.
+
+#### Handling missing object errors
+A reference pointing to a non-existing object (see [Missing object](https://wiki.pdftalk.de/doku.php?id=monsters#missing_object) for details). A `MissingObject` is created with the list of expected types allowing useful error messages and the creation of dummy objects.
+
+On writing, the `MissingObject` is written as string saying that the object is missing. This preserves the references and leads to a `TypeMismatch` error on next reading, which can be handled easily.
+
+#### Handling incorrect stream length errors
+The `/Length` of a stream is different from the number of bytes in the content (see [Incorrect stream length](https://wiki.pdftalk.de/doku.php?id=monsters#incorrect_stream_length) for details). In our case, the stream content was always exactly one byte longer than stated by the `/Length` attribute. That last byte was probably not needed for the stream to be correct considering the filters applied, like `/FlateDecode`. This was checked for a few instances.
+
+Therefore, a very specific error `ExtraCharacterInStreamError` is raised in this case and the extra byte is ignored (giving the `/Length` attribute priority). This error can resume meaningfully. On writing, `/Length` bytes are written to the content, dropping the extra byte.
+
+### New APIs
+#### Document>>appendAllPagesFrom:
+A PDF (all pages) can be appended efficiently to a PDF Document.
+```
+Document>>appendAllPagesFrom: aPDFtalkFile
+```
+All objects of the PDF to be appended are read from the file by resolving all references reachable from the `Catalog`. This happens with a protection against `Type`- and `FileError`s, which can savely be resumed.
+
+To concatenate some PDFs do: 
+```
+| doc |
+doc := Document new.
+doc appendAllPagesFrom: (File read: 'file1.pdf' asFilename).
+doc appendAllPagesFrom: (File read: 'file2.pdf' asFilename).
+doc appendAllPagesFrom: (File read: 'file3.pdf' asFilename).
+doc saveAs: 'file123.pdf'.
+```
+
+#### Raw objects
+There is also a variant
+```
+Document>>appendAllRawPagesFrom: aPDFtalkFile
+``` 
+which reads all objects without typing. The objects are raw - generic `Dictionary` and `Array` objects. Note: the only purpose is to write out the PDF immediately, because nothing useful can be done with the raw objects.
+
+In `VisualWorks`, the raw version is performing slightly faster (~ 5%) than the standard version with typing.
+
+On `Gemstone`, the difference is much bigger (~ 75%) - 4 times faster! My guess is that `Pragmas`, with which the type annotations are implemented, are not efficient in `Gemstone`. 
+
+### Internal changes
+The user of the library is not affected by these changes.
+
+#### Improving performance for large files
+When reading many objects at once, the library was slow with large files. In this investigation, a few issues came up which were never a problem when clicking through objects one by one.
+
++ Object streams were created and initialized for each access to an object inside. Now, the streams are kept alive in a cache.
++ References from traversing the PDF objects were collected in an OrderedCollection. The visited check was done with this collection. The time grows exponentially with the number of collected objects, so that large files can become very slow. Now, for the visited check, a Set is used. The OrderedCollection for the collected references is kept to ensure a reproducable order.
+
+#### Redesigned references and tracing
+Objects are picked (read) from a PDF file stream when they are needed. Originally, this was done using blocks stored in place of the value (referent) of a reference. When the value is requested, the block is evaluated and the resulting PDF object is stored as the referent. The block reads the raw object and converts it to the proper type. This can be nested and several types may apply.
+
+Unfortunately, the design with blocks does not allow to defer the typing. This led to problems where a general type overtook a more specific, better matching type. So, I reified the blocks to `FileReference` which can read an object from file and has a list of types to be applied to the raw object. The types list is maintained to reflect the subtype order.
+
+While at it, the number and generation of references was extracted to an `ObjectId`.
+
+#### Changed internal streams to bytes
+The `Writer` (internal write stream) now writes bytes instead of characters to produce the PDF file. When writing the physical file, the string was converted to a byte array to write the binary data. This copy is not needed anymore. 
+
+### Gemstone
+This release updates the Gemstone code for the library and also the [PDFtalk for Gemstone](https://wiki.pdftalk.de/doku.php?id=pdftalk4gemstone) page. The biggest addition is the [PostScript](https://wiki.pdftalk.de/doku.php?id=postscript) module used with [CMaps](https://wiki.pdftalk.de/doku.php?id=cmap) introduced in [version 2.3](https://github.com/PDFtalk/.github/wiki/Release-Notes#version-23-of-february-2020).
+
+#### Encoded PostScript sources
+PostScript source methods (mainly cmaps and examples) are reencoded with ASCII85 to allow fileIn to Gemstone. Topas from Gemstone as well as PostScript use the `%` character at the beginning of a line for directives and comments. Since cmaps are PostScript programs, their source cannot be embedded directly without disturbing Gemstone.
+
+Interestingly, I believe that Gemstone and PostScript share some early history which can also be seen in the way the dictionary stack is used in both.
+
+#### Optional CMaps
+The [CMaps module](https://wiki.pdftalk.de/doku.php?id=cmap) is used to decode strings to unicode. The library uses this when a font supplies a `/ToUnicode` attribute. In case you want to use this for Asian languages as Japanese, Chinese or Korean, the standard CMap files for these languages are needed. There are 182 standard CMaps defined which are all needed when dealing with arbitrary PDFs. These CMap source files, in PostScript, are stored in the image and parsed by the PostScript interpreter on demand.
+
+Since they are very big, there are two Gemstone source files: **`PDFtalk.gs`** (3.8 MB) and **`PDFtalkWithCMaps.gs`** (12.1 MB). Unless you do serious things with Asian text, the smaller one is recommended.
+
+### Other changes
+In VisualWorks 9.1, icons were renamed and changed. In order to use the library's UI in all versions, some icons were copied from older releases. 
+
+***
+
 ## Version 2.4.0 of March 2021
 Embedded OpenType(PS) fonts can now be used for the screen on windows without having them installed.
 
