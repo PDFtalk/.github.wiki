@@ -1,4 +1,3 @@
-# History of the Project
 ## Version 2.5.0 of July 2021
 This release was triggered by Bob Nemec from HTS to improve error handling when appending PDFs. Two errors were seen:
 + objects referenced but missing and 
