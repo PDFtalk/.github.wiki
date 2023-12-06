@@ -10,6 +10,10 @@
 
 **[[PDFtalk Extract]]**
 
+**[[PostScript]]**
+
+**[[Values]]**
+
 <details toggle="off"><summary><b><a href="https://github.com/PDFtalk/.github/wiki/Release-Notes">Release Notes</a></b></summary>
 <ul>
 <li><b><a href="https://github.com/PDFtalk/.github/wiki/Release-Notes#version-250-of-july-2021">Version 2.5.0</a></b></li>
