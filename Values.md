@@ -76,3 +76,115 @@ weekdayAtBirth
 ```
 
 ## Anatomy of a Value
+A value has instance variables which can only contain values. The order of the variables is relevant and is used extensively. It is recommended to order the variables by importance.
+
+Example: Class Person (subclass of Value)
+
+1. name
+2. sex
+3. birthday
+
+Each variable has a simple getter method with a comment indicating the class.
+
+```
+Person>>name
+  "<String>"
+  ^name
+ 
+Person>>sex
+  "<Symbol>"
+  ^sex
+ 
+Person>>birthday
+  "<Date>"
+  ^birthday
+```
+
+The variables are set all at once by an initalizing method which has all initial values as parameters. The object becomes immutable after initialization and all instance variables are effectively constants.
+
+The parameter names are the concatenated name and its class. This prevents name clashes, is systematic and still readable.
+
+```
+Person>>initializeName: nameString sex: sexSymbol birthday: birthdayDate
+  name := nameString.
+  sex := sexSymbol.
+  birthday := birthdayDate.
+  self beImmutable
+```
+
+The one initializer is called by the constructor on the class side. The constructor returns a fully initialized immutable instance.
+
+```
+Person class>>name: nameString sex: sexSymbol birthday: birthdayDate
+  | inst |
+  inst := self new.
+  inst initializeName: nameString sex: sexSymbol birthday: birthdayDate.
+  ^inst
+```
+
+Every value class has an #example method. This serves for test cases and as a nice place to copy code from.
+
+```
+Person class>>example
+  ^Person
+    name: 'Christian Haider'
+    sex: #male
+    birthday: (Date d: 25 m: 6 y: 1960)
+```
+
+The initializer, the constructor, the example, the accessor methods and a printer method (not shown) are gernerated from a specification class method containing a list of pragmas defining each variable.
+
+```
+Person class>>localSpecification
+  <constant: #name class: #{String}>
+  <constant: #sex class: #{Symbol}>
+  <constant: #birthday class: #{Date}>
+```
+
+### Defaults
+The simple values above are not very interesting. But when you define defaults for some of the variables, Values become more useful. Lets add a nickname to the specification:
+
+```
+Person class>>localSpecification
+  <constant: #name class: #{String}>
+  <constant: #sex class: #{Symbol}>
+  <constant: #bithday class: #{Date}>
+  <optional: #nickname class: #{String} default: 'self name'>
+```
+
+After generating code with:
+```
+Person generateMethods
+```
+
+our example responds to #nickname:
+```
+Person example nickname   "returns 'Christian Haider' ">
+```
+
+and there is a new constructor available:
+```
+Person class>>name: nameString sex: sexSymbol birthday: birthdayDate nickname: nicknameString>
+```
+
+Now you can specify a nickname:
+```
+Person name: 'Christian Haider' sex: #male birthday: (Date d: 25 m: 6 y: 1960) nickname: 'Chris'>
+```
+
+If you use the same parameter as the default, it is ignored
+```
+Person name: 'Christian Haider' sex: #male birthday: (Date d: 25 m: 6 y: 1960) nickname: 'Christian Haider'>
+```
+
+because it is equal to
+```
+Person name: 'Christian Haider' sex: #male birthday: (Date d: 25 m: 6 y: 1960)>
+```
+
+## Get it
+The Smalltalk code lives in the [Cincom Public Store](https://github.com/PDFtalk/.github/wiki/Getting-Started#5-set-up-access-to-the-public-store) as bundle **Values Project** which you can load into your [VisualWorks](https://www.cincomsmalltalk.com/main/products/visualworks/) image.
+
+## References
+I wrote a (scientific) dry paper about it and presented it at [ESUG](http://www.esug.org/) 2009 in Brest. I think that nobody understood it… :smiley:  
+You can buy the [paper from the ACM](http://dl.acm.org/citation.cfm?id=1735957) or you can see the [draft](https://wiki.pdftalk.de/lib/exe/fetch.php?media=values:complexvaluespaper.pdf) of the paper with identical content on which the ACM does not have the copyright. The slides of the talk are [here](https://wiki.pdftalk.de/lib/exe/fetch.php?media=values:complexvaluesslides.pdf).
