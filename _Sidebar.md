@@ -1,13 +1,14 @@
 **[[Home]]**
 
-
 **[[Getting Started]]**
-
 
 **[[Demos & Examples]]**
 
 **[[Extract JPEG metadata for PDF embedding]]**  
 
+**[[Symbolics Graphics]]**
+
+**[[PDFtalk Extract]]**
 
 <details toggle="off"><summary><b><a href="https://github.com/PDFtalk/.github/wiki/Release-Notes">Release Notes</a></b></summary>
 <ul>
