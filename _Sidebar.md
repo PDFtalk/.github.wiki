@@ -4,6 +4,8 @@
 
 **[[Demos & Examples]]**
 
+**[[How text gets onto a page]]**
+
 **[[Extract JPEG metadata for PDF embedding]]**  
 
 **[[Changing existing PDFs]]**
