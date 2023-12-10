@@ -1,4 +1,4 @@
-# Colors in PDF
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/f05541/f05541"> Colors in PDF </h1>
 
 PDF distinguishes between filling (paint the interior of a closed path) and stroking (paint the outline of a path) when painting. Each mode has its own color and is used with the appropriate paint operators.
 
