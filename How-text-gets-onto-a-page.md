@@ -1,4 +1,4 @@
-# How text gets onto a page
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/f05541/f05541"> How text gets onto a page</h1>
 
 A PDF page has a content stream (`/Contents`) containing a list of graphics operators with their parameters. The operators are sequentially executed and can set aspects of the **GraphicsState** or paint in the context of the current GraphicsState.
 
