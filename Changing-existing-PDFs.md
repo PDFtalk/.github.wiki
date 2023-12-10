@@ -1,4 +1,4 @@
-# Changing existing PDFs
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/f05541/f05541"> Changing existing PDFs </h1>
 
 To change an existing PDF, the file has to be read with:
 
