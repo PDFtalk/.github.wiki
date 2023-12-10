@@ -1,4 +1,4 @@
-# PDF Object Types
+<h1> <img src="https://craftypixels.com/placeholder-image/60x20/f05541/f05541"> PDF Object Types </h1>
 
 Objects in PDF have a type and attributes of PDF objects expect to hold objects of a specific type. The types form a hierarchy with **`Object`** as root.
 
