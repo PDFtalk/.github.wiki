@@ -1,3 +1,5 @@
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/f05541/f05541"> Extract JPEG metadata for PDF embedding </h1>
+
 To embed a JPEG image in a PDF, some metadata need to be extracted from the image file, so that the following PDF object can be constructed.
 
 The [JPEG specification ITU-T81](https://www.w3.org/Graphics/JPEG/itu-t81.pdf) describes the file format in Appendix B (pages 31ff).
