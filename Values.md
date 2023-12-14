@@ -1,4 +1,4 @@
-# Values
+<h1> <img src="https://craftypixels.com/placeholder-image/60x20/2f6faf/2f6faf"> Values </h1>
 The Values package is my base library for almost everything I do. It provides Values (as opposed to Objects) which are simple, immutable objects. Values can only be created but never modified. This allows for a functional programming style and simplyfies systems, since much less state has to be maintained. Especially I like to see all structure and details (of complex values) at a glance and the ease of creating test values.
 
 ### Features
