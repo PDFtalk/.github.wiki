@@ -1,4 +1,4 @@
-<h1><img src="https://craftypixels.com/placeholder-image/60x20/f05541/f05541"> Adding a new object type </h1>
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/ec9704/ec9704"> Adding a new object type </h1>
 
 There are many object types in the PDF specification and only some are defined in the library yet. This page explains in detail how to add a new object type to the library and why you should do so.
 
