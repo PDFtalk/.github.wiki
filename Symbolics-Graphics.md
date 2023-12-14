@@ -1,1 +1,1 @@
-# Symbolics Graphics
+<h1> <img src="https://craftypixels.com/placeholder-image/60x20/2f6faf/2f6faf"> Symbolics Graphics </h1>
