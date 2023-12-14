@@ -1,4 +1,5 @@
 <h1><img src="https://craftypixels.com/placeholder-image/60x20/ec9704/ec9704"> Getting Started </h1>
+
 ### Set up the VisualWorks Source Image
 #### 1. Get the latest [VisualWorks NC version]( https://www.cincomsmalltalk.com/main/try/ ) from Cincom.  
 This is version 8.3 from July 2017. This version will be sufficient for PDFtalk. Newer versions will work equally well.
