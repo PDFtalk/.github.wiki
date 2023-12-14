@@ -1,1 +1,1 @@
-# PDFtalk Extract
+<h1> <img src="https://craftypixels.com/placeholder-image/60x20/2f6faf/2f6faf"> PDFtalk Extract </h1>
