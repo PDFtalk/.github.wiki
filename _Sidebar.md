@@ -21,15 +21,29 @@
 
 ***
 
+**[[PDF types in PDFtalk]]**
+
 **[[PDF Object Types]]**
 
 **[[Adding a new object type]]**
 
+**[[CMap]]**
+
+**[[Using Fonts]]**
+
+**[[Importing Fonts]]**
+
 **[[How text gets onto a page]]**
 
-**[[Extract JPEG metadata for PDF embedding]]**  
+**[[Extract JPEG metadata for PDF embedding]]**
+
+**[[Monsters from the wild]]**
+
+**[[Coordinate Transformations]]**  
 
 **[[Changing existing PDFs]]**
+
+**[[Images]]**
 
 **[[Colors in PDF]]**
 
