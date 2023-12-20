@@ -1,4 +1,4 @@
-<h1>Importing Fonts</h1>
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/ec9704/ec9704"> Importing Fonts </h1>
 
 ## How to import your own font
 
