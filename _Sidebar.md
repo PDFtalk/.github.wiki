@@ -33,6 +33,8 @@
 
 **[[Importing Fonts]]**
 
+**[[Embedding TrueType fonts in PDF]]**
+
 **[[How text gets onto a page]]**
 
 **[[Extract JPEG metadata for PDF embedding]]**
