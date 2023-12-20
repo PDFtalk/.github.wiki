@@ -1,6 +1,6 @@
-<h1> Coordinate Transformations </h1>
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/ec9704/ec9704"> Coordinate Transformations </h1>
 
-By default, PDF uses a conventional graph coordinate system, with the origin in the lower left corner. These examples create a 200×200 page with the origin in the middle, a vertical line at x=0, a horizontal lines at y = 0 and text in each quadrant.
+By default, PDF uses a conventional graph coordinate system, with the origin in the lower left corner. These examples create a 200×200 page with the origin in the middle, a vertical line at x = 0, a horizontal lines at y = 0 and text in each quadrant.
 
 ## no transformation
 
