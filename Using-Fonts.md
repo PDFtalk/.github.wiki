@@ -1,4 +1,4 @@
-<h1> Using Fonts </h1>
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/ec9704/ec9704"> Using Fonts </h1>
 
 This prints a list of all the loaded fonts. (A slightly modified version is integrated as PDF.Document demo04a_loadedFonts) 
 
