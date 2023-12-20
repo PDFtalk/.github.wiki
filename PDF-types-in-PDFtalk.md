@@ -1,4 +1,4 @@
-<h1> PDF types in PDFtalk </h1>
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/2f6faf/2f6faf"> PDF types in PDFtalk </h1>
 
 A PDF consists of a network of objects which are connected through their attributes. The PDF specification defines restrictions for what objects can be held by an attribute.
 
