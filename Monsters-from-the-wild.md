@@ -1,4 +1,4 @@
-<h1> Monsters from the wild </h1>
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/9356A0/9356A0"> Monsters from the wild </h1>
 
 Some PDF writers produce PDFs which are not correct according to the specification. The term `monster` refers to [lakatosian monsters](https://harveycohen.net/dragons/Lakatosian_Monsters.htm) as coined by Imre Lakatos to refer to counterexamples of a theory.
 
