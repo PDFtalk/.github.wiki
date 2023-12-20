@@ -1,4 +1,4 @@
-<h1> Images </h1>
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/2f6faf/2f6faf"> Images </h1>
 
 Bitmapped images are described in chapter 8.9 _Images_ on page 203 of the [PDF specification (Download)](https://github.com/PDFtalk/.github/files/13705837/pdf32000_2008.pdf) on quite readable 14 pages.
 
