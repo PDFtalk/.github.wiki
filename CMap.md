@@ -1,4 +1,4 @@
-<h1> CMap </h1>
+<h1><img src="https://craftypixels.com/placeholder-image/60x20/2f6faf/2f6faf"> CMap </h1>
 
 CMaps (Character Maps) define unidirectional mapping from a code to another. (This should not be confused with the [cmap table](https://learn.microsoft.com/en-us/typography/opentype/spec/cmap) of an OpenType font.)
 
