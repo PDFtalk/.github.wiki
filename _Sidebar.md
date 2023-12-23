@@ -4,6 +4,8 @@
 
 **[[Demos & Examples]]**
 
+**[[State of the implementation]]**
+
 **[[PDFtalk Snooper]]**
 
 <details toggle="off"><summary><b><a href="https://github.com/PDFtalk/.github/wiki/Release-Notes">Release Notes</a></b></summary>
